@@ -59,6 +59,9 @@
   }
 
   function stopTimer() {
+    if (timerRunning) {
+      elapsedSeconds = Math.floor((Date.now() - startedAt) / 1000);
+    }
     if (timerId !== null) {
       window.clearInterval(timerId);
       timerId = null;
