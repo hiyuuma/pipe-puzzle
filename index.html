@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>配管つなぎパズル</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>配管つなぎパズル</h1>
+    </header>
+
+    <section class="controls" aria-label="ゲーム操作">
+      <div class="control-field">
+        <label for="difficulty">難易度</label>
+        <select id="difficulty">
+          <option value="5">5x5</option>
+          <option value="6" selected>6x6</option>
+          <option value="8">8x8</option>
+        </select>
+      </div>
+
+      <button type="button" id="new-game" class="primary-button">新しい盤面</button>
+
+      <dl class="stats" aria-label="現在の記録">
+        <div>
+          <dt>手数</dt>
+          <dd id="moves">0</dd>
+        </div>
+        <div>
+          <dt>時間</dt>
+          <dd id="timer">0:00</dd>
+        </div>
+      </dl>
+    </section>
+
+    <p id="status" class="status" aria-live="polite" aria-atomic="true"></p>
+
+    <div class="board-scroll" role="region" aria-label="配管盤面" tabindex="0">
+      <div id="board" class="board" role="group" aria-label="パイプタイル"></div>
+    </div>
+
+    <p class="help">タイルを押して90度回転し、丸い水源から四角いゴールまで水をつなげます。</p>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
