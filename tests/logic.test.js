@@ -90,6 +90,19 @@ test('computeFlow follows curved pipes through intermediate tiles', () => {
   assert.equal(flow.reached.has(7), true);
 });
 
+test('generated boards do not begin with the solution path already aligned', () => {
+  for (const size of [5, 6, 8]) {
+    const board = logic.generateBoard(size, rngFactory(1000 + size));
+    const editablePathIndexes = board.pathIndexes.filter((index) => !board.tiles[index].fixed);
+    const alignedCount = editablePathIndexes.filter((index) => {
+      const actual = logic.connectionsFor(board.tiles[index].type, board.tiles[index].rotation).join(',');
+      const solved = logic.connectionsFor(board.tiles[index].type, board.solutionRotations[index]).join(',');
+      return actual === solved;
+    }).length;
+    assert.notEqual(alignedCount, editablePathIndexes.length);
+  }
+});
+
 test('generated boards are solvable for every supported size', () => {
   for (const size of [5, 6, 8]) {
     for (let seed = 1; seed <= 20; seed += 1) {

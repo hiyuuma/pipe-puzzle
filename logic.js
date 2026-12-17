@@ -180,6 +180,12 @@
     }
   }
 
+  function sameConnections(type, firstRotation, secondRotation) {
+    var first = connectionsFor(type, firstRotation).join(',');
+    var second = connectionsFor(type, secondRotation).join(',');
+    return first === second;
+  }
+
   function generateBoard(size, rng) {
     validateSize(size);
     var random = rng || Math.random;
@@ -210,6 +216,21 @@
       if (!tiles[index].fixed) {
         tiles[index].rotation = randomInt(4, random);
       }
+    }
+
+    var editablePathIndexes = pathIndexes.filter(function (pathBoardIndex) {
+      return !tiles[pathBoardIndex].fixed;
+    });
+    var solutionAlreadyAligned = editablePathIndexes.every(function (pathBoardIndex) {
+      return sameConnections(
+        tiles[pathBoardIndex].type,
+        tiles[pathBoardIndex].rotation,
+        solutionRotations[pathBoardIndex]
+      );
+    });
+    if (solutionAlreadyAligned && editablePathIndexes.length > 0) {
+      var firstPathIndex = editablePathIndexes[0];
+      tiles[firstPathIndex].rotation = normalizeRotation(tiles[firstPathIndex].rotation + 1);
     }
 
     return {
