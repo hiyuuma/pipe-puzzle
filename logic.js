@@ -71,6 +71,7 @@
       goal: board.goal,
       solutionPath: board.solutionPath ? board.solutionPath.slice() : [],
       solutionRotations: board.solutionRotations ? board.solutionRotations.slice() : [],
+      pathIndexes: board.pathIndexes ? board.pathIndexes.slice() : [],
       tiles: board.tiles.map(copyTile)
     };
   }
